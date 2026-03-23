@@ -1,0 +1,164 @@
+{
+  "name": "vynex-ai-enhanced",
+  "version": "3.3.0",
+  "description": "Vynex AI Enhanced — Free local AI desktop app with 100+ features, self-healing, auto-updates, performance monitoring",
+  "main": "src/main-enhanced.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "preinstall": "echo Installing Vynex AI Enhanced packages...",
+    "postinstall": "electron-builder install-app-deps",
+    "dev": "electron . --debug",
+    "app:dir": "electron-builder --dir",
+    "app:dist": "electron-builder",
+    "clean": "rm -rf dist node_modules",
+    "rebuild": "npm run clean && npm install && npm run build",
+    "test": "echo \"No tests specified\" && exit 0",
+    "lint": "echo \"No linter configured\" && exit 0"
+  },
+  "build": {
+    "appId": "com.vynexai.desktop.enhanced",
+    "productName": "Vynex AI Enhanced",
+    "asar": true,
+    "asarUnpack": [
+      "**/*.node",
+      "**/resources/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "**/node_modules/**/*",
+      "**/.git/**/*",
+      "**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/",
+        "to": "resources/"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "msi",
+          "arch": ["x64"]
+        }
+      ],
+      "requestedExecutionLevel": "requireAdministrator",
+      "signingHashAlgorithms": ["sha256"],
+      "rfc3161TimeStampServer": "http://timestamp.digicert.com",
+      "publisherName": "Vynex AI Team"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vynex AI Enhanced",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "license": "LICENSE.txt",
+      "deleteAppDataOnUninstall": false,
+      "include": "installer.nsh"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "vynex-ai",
+        "repo": "vynex-ai-enhanced"
+      }
+    ],
+    "electronDownload": {
+      "mirror": "https://github.com/electron/electron/releases/download/"
+    },
+    "afterSign": "scripts/notarize.js",
+    "generateUpdatesFilesForAllChannels": true
+  },
+  "dependencies": {
+    "electron-store": "8.2.0",
+    "qrcode": "^1.5.4",
+    "electron-updater": "^6.1.7",
+    "systeminformation": "^5.12.6",
+    "chokidar": "^3.5.3",
+    "compression": "^1.7.4",
+    "lru-cache": "^10.0.0",
+    "node-cleanup": "^2.1.2",
+    "uuid": "^9.0.0",
+    "crypto-js": "^4.1.1",
+    "winston": "^3.11.0",
+    "winston-daily-rotate-file": "^4.7.1",
+    "node-notifier": "^10.0.1",
+    "open": "^8.4.2",
+    "clipboardy": "^3.0.0",
+    "archiver": "^5.3.1",
+    "extract-zip": "^2.0.1",
+    "follow-redirects": "^1.15.4",
+    "node-fetch": "^2.6.9",
+    "check-disk-space": "^3.3.1",
+    "ps-list": "^7.2.0",
+    "temp": "^0.9.4",
+    "yaml": "^2.3.4",
+    "jszip": "^3.10.1",
+    "moment": "^2.29.4"
+  },
+  "devDependencies": {
+    "electron": "33.3.1",
+    "electron-builder": "25.1.8",
+    "electron-rebuild": "^3.2.9",
+    "nodemon": "^3.0.1",
+    "@electron/notarize": "^2.2.0"
+  },
+  "author": "Vynex AI Enhanced Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "overrides": {
+    "electron": "33.3.1"
+  },
+  "resolutions": {
+    "electron": "33.3.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vynex-ai/vynex-ai-enhanced.git"
+  },
+  "keywords": [
+    "ai",
+    "desktop",
+    "local",
+    "ollama",
+    "electron",
+    "assistant",
+    "voice",
+    "windows",
+    "enhanced",
+    "auto-update",
+    "self-healing",
+    "performance"
+  ],
+  "bugs": {
+    "url": "https://github.com/vynex-ai/vynex-ai-enhanced/issues"
+  },
+  "homepage": "https://github.com/vynex-ai/vynex-ai-enhanced#readme",
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/vynex-ai"
+  }
+}
